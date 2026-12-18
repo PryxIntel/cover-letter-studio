@@ -1,0 +1,21 @@
+{
+  "name": "cover-letter-studio",
+  "version": "1.0.0",
+  "description": "A local cover letter generator with non-overlapping PDF, Word (.doc), and JPG exports, 5 templates, signature studio, and built-in writing assistant.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "cover-letter",
+    "pdf-generator",
+    "resume",
+    "job-application"
+  ],
+  "author": "PryxIntel",
+  "license": "MIT",
+  "dependencies": {
+    "html2canvas": "^1.4.1",
+    "jspdf": "^4.2.1"
+  }
+}
