@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cover Letter Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/vendor/jspdf.umd.min.js" defer></script>
+  <script src="/vendor/html2canvas.min.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Clean Top Header (FlowCV / Docs style) -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+            <polyline points="14 2 14 8 20 8"/>
+            <line x1="16" y1="13" x2="8" y2="13"/>
+            <line x1="16" y1="17" x2="8" y2="17"/>
+          </svg>
+        </div>
+        <div class="doc-title-wrap">
+          <input type="text" id="input-filename" class="doc-title-input" value="Cover_Letter" aria-label="Document filename" title="Click to rename file" />
+          <div class="doc-meta-row">
+            <span id="preview-format-label" class="meta-format">Classic Default</span>
+            <span class="meta-sep">·</span>
+            <span id="page-status" class="page-status ok">
+              <span class="dot"></span>
+              <span id="page-status-text">Fits on 1 page</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="download-group">
+          <button type="button" id="btn-download-doc" class="btn btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Word (.doc)
+          </button>
+          <button type="button" id="btn-download-jpg" class="btn btn-outline">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+            Image (.jpg)
+          </button>
+          <button type="button" id="btn-download-pdf" class="btn btn-solid">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download PDF
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Split Workspace -->
+    <main class="workspace">
+      <!-- Left: Clean Segmented Editor -->
+      <aside class="editor-pane" aria-label="Cover letter editor">
+        <nav class="segmented-tabs" role="tablist">
+          <button type="button" class="tab-btn active" data-tab="write" role="tab" aria-selected="true">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            Content
+          </button>
+          <button type="button" class="tab-btn" data-tab="templates" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+            Templates
+          </button>
+          <button type="button" class="tab-btn" data-tab="signature" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 20H4"/><path d="M16 4l4 4L7 21H3v-4L16 4z"/></svg>
+            Signature
+          </button>
+          <button type="button" class="tab-btn" data-tab="profile" role="tab" aria-selected="false">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            Header
+          </button>
+        </nav>
+
+        <!-- TAB 1: Content & Writing Assistant -->
+        <div id="tab-write" class="tab-panel active">
+          <div class="section-header-row">
+            <span class="section-label">Recipient &amp; Role</span>
+            <div class="text-actions">
+              <button type="button" id="btn-clear-body" class="link-btn">Clear body</button>
+              <span class="sep-dot">·</span>
+              <button type="button" id="btn-reset-default" class="link-btn">Restore default</button>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="input-date">Date</label>
+              <div class="input-with-btn">
+                <input type="text" id="input-date" placeholder="December 17, 2026" />
+                <button type="button" id="btn-today" class="btn-subtle">Today</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="input-salutation">Salutation</label>
+              <input type="text" id="input-salutation" placeholder="Dear Hiring Team," />
+            </div>
+
+            <div class="field">
+              <label for="input-recipient-name">Recipient</label>
+              <input type="text" id="input-recipient-name" placeholder="Hiring Team" />
+            </div>
+
+            <div class="field">
+              <label for="input-company">Company</label>
+              <input type="text" id="input-company" placeholder="HCLTech" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-subject">Subject Line</label>
+            <input type="text" id="input-subject" placeholder="Subject: Application for Intern (Requisition ID: 196840)" />
+          </div>
+
+          <div class="divider-line"></div>
+
+          <!-- Letter Body + Subtle Writing Assistant -->
+          <div class="field field-grow">
+            <div class="label-row">
+              <label for="input-body">Letter Body</label>
+              <div class="editor-mini-bar">
+                <button type="button" id="btn-bold" class="tool-chip" title="Bold selected text">
+                  <strong>B</strong>
+                </button>
+                <span class="word-pill" id="word-count">0 words</span>
+              </div>
+            </div>
+
+            <textarea id="input-body" rows="12" placeholder="Write or paste your cover letter paragraphs here. Separate paragraphs with a blank line."></textarea>
+
+            <!-- Quiet, Notion-style Writing Assistant Strip -->
+            <div class="assist-strip" aria-label="Writing assistant">
+              <div class="assist-strip-top">
+                <span class="assist-label">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.4 7.4L22 12l-7.6 2.6L12 22l-2.4-7.4L2 12l7.6-2.6z"/></svg>
+                  Writing Assistant
+                </span>
+                <button type="button" id="btn-ai-settings-toggle" class="link-btn-sm">API key</button>
+              </div>
+
+              <div id="ai-settings-drawer" class="ai-settings-drawer hidden">
+                <input type="password" id="input-gemini-key" placeholder="Optional Gemini API key (works offline without key)" />
+              </div>
+
+              <div class="assist-actions">
+                <button type="button" id="btn-ai-predict" class="assist-chip assist-chip-primary">Predict next</button>
+                <button type="button" id="btn-ai-polish" class="assist-chip">Polish &amp; bold</button>
+                <button type="button" id="btn-ai-tailor" class="assist-chip">Tailor to format</button>
+                <button type="button" id="btn-ai-draft" class="assist-chip">Draft from notes</button>
+              </div>
+
+              <div id="ai-suggestion-card" class="ai-suggestion-card hidden">
+                <div class="ai-suggestion-label" id="ai-suggestion-label">Suggestion</div>
+                <p id="ai-suggestion-text" class="ai-suggestion-text"></p>
+                <div class="ai-suggestion-btns">
+                  <button type="button" id="btn-ai-accept" class="btn-subtle btn-subtle-dark">Insert / Apply</button>
+                  <button type="button" id="btn-ai-another" class="btn-subtle">Next option</button>
+                  <button type="button" id="btn-ai-dismiss" class="link-btn-sm">Dismiss</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-closing">Closing</label>
+            <input type="text" id="input-closing" placeholder="Sincerely," />
+          </div>
+        </div>
+
+        <!-- TAB 2: Templates (5 Clean Numbered Formats) -->
+        <div id="tab-templates" class="tab-panel">
+          <div class="section-header-row">
+            <span class="section-label">Templates</span>
+          </div>
+          <p class="panel-hint">Choose from 5 clean, non-overlapping layouts. Switching templates updates the design while keeping your text.</p>
+
+          <div class="template-grid" id="template-pills" role="group" aria-label="Select cover letter template">
+            <button type="button" class="tpl-pill active" data-template="template1">
+              <div class="tpl-thumb" aria-hidden="true">
+                <div class="th-name"></div>
+                <div class="th-sub"></div>
+                <div class="th-bar bar-navy"></div>
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+                <div class="th-line"></div>
+              </div>
+              <div class="tpl-info">
+                <span class="tpl-name">Template 1</span>
+                <span class="tpl-desc">Classic Navy</span>
+              </div>
+            </button>
+
+            <button type="button" class="tpl-pill" data-template="template2">
+              <div class="tpl-thumb" aria-hidden="true">
+                <div class="th-name bar-blue-txt"></div>
+                <div class="th-sub"></div>
+                <div class="th-bar bar-blue"></div>
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+                <div class="th-line"></div>
+              </div>
+              <div class="tpl-info">
+                <span class="tpl-name">Template 2</span>
+                <span class="tpl-desc">Modern Blue</span>
+              </div>
+            </button>
+
+            <button type="button" class="tpl-pill" data-template="template3">
+              <div class="tpl-thumb" aria-hidden="true">
+                <div class="th-split">
+                  <div class="th-name"></div>
+                  <div class="th-sub short"></div>
+                </div>
+                <div class="th-bar bar-dark"></div>
+                <div class="th-box"></div>
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+              </div>
+              <div class="tpl-info">
+                <span class="tpl-name">Template 3</span>
+                <span class="tpl-desc">Executive Split</span>
+              </div>
+            </button>
+
+            <button type="button" class="tpl-pill" data-template="template4">
+              <div class="tpl-thumb" aria-hidden="true">
+                <div class="th-name"></div>
+                <div class="th-sub"></div>
+                <div class="th-bar bar-gray"></div>
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+                <div class="th-line"></div>
+              </div>
+              <div class="tpl-info">
+                <span class="tpl-name">Template 4</span>
+                <span class="tpl-desc">Minimal Clean</span>
+              </div>
+            </button>
+
+            <button type="button" class="tpl-pill" data-template="template5">
+              <div class="tpl-thumb" aria-hidden="true">
+                <div class="th-left-accent">
+                  <div class="th-name"></div>
+                  <div class="th-sub"></div>
+                </div>
+                <div class="th-bar bar-slate"></div>
+                <div class="th-line"></div>
+                <div class="th-line short"></div>
+                <div class="th-line"></div>
+              </div>
+              <div class="tpl-info">
+                <span class="tpl-name">Template 5</span>
+                <span class="tpl-desc">Editorial Accent</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 3: Signature Studio -->
+        <div id="tab-signature" class="tab-panel">
+          <div class="section-header-row">
+            <span class="section-label">Signature Setup</span>
+          </div>
+          <p class="panel-hint">Upload a scanned signature or draw one below, then save it as your permanent default.</p>
+
+          <div class="field">
+            <label for="select-signature-mode">Signature Type</label>
+            <select id="select-signature-mode">
+              <option value="upload">Scanned Signature Image (PNG / JPG)</option>
+              <option value="draw">Draw Signature</option>
+              <option value="cursive">Auto Cursive (from Signer Name)</option>
+              <option value="none">None (Text Only)</option>
+            </select>
+          </div>
+
+          <!-- Upload Scanned Signature -->
+          <div id="sig-panel-upload" class="flat-card">
+            <div id="sig-dropzone" class="sig-dropzone" tabindex="0" role="button" aria-label="Upload scanned signature image">
+              <input type="file" id="input-signature-file" accept="image/png,image/jpeg,image/webp" class="sr-only" />
+              <div id="sig-empty-state" class="sig-empty-state">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <strong>Drop scanned signature or click to browse</strong>
+                <span>PNG, JPG, or WEBP</span>
+              </div>
+              <div id="sig-preview-state" class="sig-preview-state hidden">
+                <img id="sig-thumb" alt="Uploaded scanned signature preview" />
+                <div class="sig-preview-actions">
+                  <button type="button" id="btn-replace-sig" class="btn-subtle">Replace</button>
+                  <button type="button" id="btn-remove-sig" class="link-btn-sm">Remove</button>
+                </div>
+              </div>
+            </div>
+
+            <label class="sig-clean-toggle">
+              <input type="checkbox" id="chk-clean-sig-bg" checked />
+              <span>Clean white/gray paper background automatically</span>
+            </label>
+          </div>
+
+          <!-- Draw Signature Pad -->
+          <div id="sig-panel-draw" class="flat-card hidden">
+            <div class="label-row">
+              <span class="field-caption">Draw inside the box</span>
+              <button type="button" id="btn-clear-pad" class="link-btn-sm">Clear pad</button>
+            </div>
+            <canvas id="sig-draw-pad" class="sig-draw-pad" width="400" height="130"></canvas>
+            <button type="button" id="btn-apply-drawn" class="btn btn-outline btn-full">Apply Drawn Signature</button>
+          </div>
+
+          <!-- Active Preview + Save Default -->
+          <div class="flat-card">
+            <div class="sig-active-preview">
+              <span class="field-caption">Currently on letter</span>
+              <img id="sig-active-thumb" class="sig-active-thumb hidden" alt="Active signature" />
+              <span id="sig-active-none" class="hint hidden">Text only (no image)</span>
+            </div>
+            <button type="button" id="btn-save-default-sig" class="btn btn-solid btn-full">
+              Save as My Default Signature
+            </button>
+          </div>
+        </div>
+
+        <!-- TAB 4: Header & Defaults -->
+        <div id="tab-profile" class="tab-panel">
+          <div class="section-header-row">
+            <span class="section-label">Personal Header</span>
+          </div>
+          <p class="panel-hint">Pre-filled from your default Cover Letter. Save changes to update your permanent defaults.</p>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="input-name">Full Name (Header)</label>
+              <input type="text" id="input-name" placeholder="PRIYANSHU" />
+            </div>
+            <div class="field">
+              <label for="input-signer-name">Printed Signer Name</label>
+              <input type="text" id="input-signer-name" placeholder="Priyanshu" />
+            </div>
+            <div class="field">
+              <label for="input-location">Location</label>
+              <input type="text" id="input-location" placeholder="Gorakhpur, India" />
+            </div>
+            <div class="field">
+              <label for="input-phone">Phone</label>
+              <input type="text" id="input-phone" placeholder="+91 9026395740" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="input-email">Email Address</label>
+            <input type="email" id="input-email" placeholder="topriyanshuchauhan@gmail.com" />
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="input-portfolio-label">Link 1 Label</label>
+              <input type="text" id="input-portfolio-label" placeholder="Portfolio" />
+            </div>
+            <div class="field">
+              <label for="input-portfolio-url">Link 1 URL</label>
+              <input type="url" id="input-portfolio-url" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label for="input-github-label">Link 2 Label</label>
+              <input type="text" id="input-github-label" placeholder="GitHub" />
+            </div>
+            <div class="field">
+              <label for="input-github-url">Link 2 URL</label>
+              <input type="url" id="input-github-url" placeholder="https://github.com/..." />
+            </div>
+          </div>
+
+          <button type="button" id="btn-save-default-profile" class="btn btn-solid btn-full">
+            Save Header &amp; Signature as Default
+          </button>
+        </div>
+      </aside>
+
+      <!-- Right: Calm Desk + Floating Zoom Pill -->
+      <section class="preview-pane" aria-label="Live cover letter preview">
+        <div class="preview-scroll" id="preview-scroll">
+          <div class="preview-stage" id="preview-stage">
+            <article id="letter-sheet" class="letter-sheet tpl-default">
+              <header class="letter-header">
+                <div class="letter-header-top">
+                  <div class="letter-header-identity">
+                    <h2 id="prev-name" class="letter-name"></h2>
+                    <p id="prev-contact" class="letter-contact"></p>
+                  </div>
+                  <p id="prev-links" class="letter-links"></p>
+                </div>
+                <div class="letter-divider"></div>
+              </header>
+
+              <div class="letter-meta">
+                <p id="prev-date" class="letter-date"></p>
+                <div class="letter-recipient">
+                  <p id="prev-recipient-name" class="recipient-name"></p>
+                  <p id="prev-company" class="recipient-company"></p>
+                </div>
+                <p id="prev-subject" class="letter-subject"></p>
+                <p id="prev-salutation" class="letter-salutation"></p>
+              </div>
+
+              <div id="prev-body" class="letter-body" title="Triple-click to edit directly on the page"></div>
+
+              <div class="letter-closing-block">
+                <p id="prev-closing" class="letter-closing"></p>
+                <div id="prev-signature-wrap" class="letter-signature-wrap">
+                  <img id="prev-signature-img" class="letter-signature-img" alt="Signature" />
+                </div>
+                <p id="prev-signer-name" class="letter-signer-name"></p>
+              </div>
+
+              <footer class="letter-footer">
+                <span id="prev-page-label">Page 1 of 1</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+
+        <!-- Floating Bottom-Center Zoom Pill (Figma / FlowCV style) -->
+        <div class="floating-zoom">
+          <button type="button" id="btn-zoom-out" class="zoom-btn" title="Zoom out" aria-label="Zoom out">-</button>
+          <span id="zoom-value" class="zoom-readout">85%</span>
+          <button type="button" id="btn-zoom-in" class="zoom-btn" title="Zoom in" aria-label="Zoom in">+</button>
+          <span class="zoom-divider"></span>
+          <button type="button" id="btn-zoom-fit" class="zoom-fit-btn">Fit</button>
+          <span class="zoom-divider"></span>
+          <span class="zoom-hint">Triple-click text to edit</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+</body>
+</html>
